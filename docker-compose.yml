@@ -1,0 +1,56 @@
+version: '3.8'
+
+services:
+  # The "Brain" that manages the Hash Ring
+  coordinator:
+    build: .
+    volumes:
+      - .:/app
+    ports:
+      - "8000:8000"
+    env_file: .env
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+    depends_on:
+      - node1
+      - node2
+      - node3
+
+  # Storage Node 1
+  node1:
+    build: .
+    ports:
+      - "8001:8001"
+    environment:
+      - NODE_NAME=Node_1
+      - PORT=8001
+    command: uvicorn nodes.storage_node:app --host 0.0.0.0 --port 8001
+
+  # Storage Node 2
+  node2:
+    build: .
+    ports:
+      - "8002:8002"
+    environment:
+      - NODE_NAME=Node_2
+      - PORT=8002
+    command: uvicorn nodes.storage_node:app --host 0.0.0.0 --port 8002
+
+  # Storage Node 3
+  node3:
+    build: .
+    ports:
+      - "8003:8003"
+    environment:
+      - NODE_NAME=Node_3
+      - PORT=8003
+    command: uvicorn nodes.storage_node:app --host 0.0.0.0 --port 8003
+
+  # Storage Node 4
+  node4:
+    build: .
+    ports:
+      - "8004:8004"
+    environment:
+      - NODE_NAME=Node_4
+      - PORT=8004
+    command: uvicorn nodes.storage_node:app --host 0.0.0.0 --port 8004
